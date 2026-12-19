@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OnaDeyak.lk — Buy &amp; Sell Anything in Sri Lanka</title>
+  <meta name="description" content="OnaDeyak.lk is Sri Lanka's modern online marketplace where you can buy or sell anything — electronics, fashion, home, beauty, sports & kitchen essentials with islandwide delivery." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'Inter', 'system-ui', 'sans-serif']
+          },
+          colors: {
+            brand: {
+              50: '#FFF7ED',
+              100: '#FFEDD5',
+              500: '#F97316',
+              600: '#EA580C',
+              700: '#C2410C'
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Dynamic Header -->
+  <div id="od-header"></div>
+
+  <main class="flex-1">
+
+    <!-- Hero Carousel -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-5 sm:pt-7">
+      <div id="od-hero" class="relative rounded-3xl overflow-hidden shadow-xl shadow-slate-900/5 border border-slate-200/70 min-h-[430px] sm:min-h-[470px] lg:min-h-[500px] bg-stone-100">
+        <!-- Populated by JS -->
+      </div>
+    </section>
+
+    <!-- Trust Strip -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-6">
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4" id="od-trust-strip">
+        <!-- Populated by JS -->
+      </div>
+    </section>
+
+    <!-- Categories Showcase -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-14">
+      <div class="flex items-end justify-between gap-4 mb-6">
+        <div>
+          <p class="text-xs font-bold uppercase tracking-widest text-orange-600 mb-1">Browse Marketplace</p>
+          <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-950">Shop by Category</h2>
+        </div>
+        <a href="#catalog" onclick="setCategory('all')" class="text-sm font-bold text-slate-700 hover:text-orange-600 inline-flex items-center gap-1 transition shrink-0">
+          View All <span id="cat-view-arrow"></span>
+        </a>
+      </div>
+      <div id="od-category-grid" class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-3">
+        <!-- Populated by JS -->
+      </div>
+    </section>
+
+    <!-- Flash Deals Section -->
+    <section id="flash-deals" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-16 scroll-mt-24">
+      <div class="rounded-3xl bg-gradient-to-br from-slate-950 via-slate-900 to-slate-950 p-5 sm:p-8 shadow-2xl shadow-slate-900/15 relative overflow-hidden">
+        <div class="absolute -top-24 -right-24 w-72 h-72 rounded-full bg-orange-500/20 blur-3xl pointer-events-none"></div>
+        <div class="absolute -bottom-24 -left-24 w-72 h-72 rounded-full bg-teal-500/15 blur-3xl pointer-events-none"></div>
+
+        <div class="relative flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+          <div class="flex items-center gap-3.5">
+            <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-orange-500 to-amber-500 text-white flex items-center justify-center shadow-lg shadow-orange-500/30 shrink-0" id="flash-icon"></div>
+            <div>
+              <div class="flex items-center gap-2">
+                <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">Flash Deals</h2>
+                <span class="px-2 py-0.5 rounded-full bg-orange-500/20 border border-orange-400/30 text-orange-300 text-[10px] font-bold uppercase tracking-wider">Live Now</span>
+              </div>
+              <p class="text-sm text-slate-400">Limited-stock drops with huge savings before time runs out.</p>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-semibold text-slate-400 uppercase tracking-wider mr-1">Ends in</span>
+            <div class="flex items-center gap-1.5 font-mono font-extrabold text-sm sm:text-base">
+              <span id="cd-hours" class="w-11 h-10 rounded-xl bg-white/10 border border-white/15 text-white flex items-center justify-center">08</span>
+              <span class="text-orange-400">:</span>
+              <span id="cd-mins" class="w-11 h-10 rounded-xl bg-white/10 border border-white/15 text-white flex items-center justify-center">42</span>
+              <span class="text-orange-400">:</span>
+              <span id="cd-secs" class="w-11 h-10 rounded-xl bg-white/10 border border-white/15 text-orange-400 flex items-center justify-center">15</span>
+            </div>
+          </div>
+        </div>
+
+        <div id="od-flash-grid" class="relative grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Editorial Split Promo Bento -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-14">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+        <!-- Promo 1: Tech -->
+        <div class="relative rounded-3xl overflow-hidden bg-slate-950 p-7 sm:p-9 flex flex-col justify-between min-h-[250px] group border border-slate-800">
+          <img src="assets/images/prod-laptop.webp" alt="Pro Laptops & Gadgets" class="absolute right-0 bottom-0 w-52 sm:w-64 h-52 sm:h-64 object-contain opacity-90 translate-x-6 translate-y-4 group-hover:scale-105 transition duration-500 pointer-events-none" />
+          <div class="relative z-10 max-w-xs space-y-3">
+            <span class="inline-block px-3 py-1 rounded-full bg-teal-500/20 text-teal-300 border border-teal-500/30 text-[11px] font-bold uppercase tracking-wider">Tech Upgrades</span>
+            <h3 class="text-2xl sm:text-3xl font-extrabold text-white leading-tight">Laptops, audio &amp; pro gear</h3>
+            <p class="text-sm text-slate-400">Official warranty, verified sellers &amp; express Colombo shipping.</p>
+          </div>
+          <div class="relative z-10 pt-5">
+            <button onclick="jumpToCategory('electronics')" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white text-slate-950 text-sm font-bold hover:bg-orange-500 hover:text-white transition">
+              Shop Electronics <span class="promo-arrow"></span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Promo 2: Sell Anything -->
+        <div class="relative rounded-3xl overflow-hidden bg-gradient-to-br from-orange-500 via-orange-600 to-amber-600 p-7 sm:p-9 flex flex-col justify-between min-h-[250px] group shadow-xl shadow-orange-600/20">
+          <img src="assets/images/prod-sneakers.jpg" alt="Sell Anything on OnaDeyak.lk" class="absolute right-4 bottom-4 w-44 sm:w-56 h-44 sm:h-56 object-cover rounded-2xl rotate-6 shadow-2xl border-4 border-white/20 group-hover:rotate-3 group-hover:scale-105 transition duration-500 pointer-events-none hidden sm:block" />
+          <div class="relative z-10 max-w-xs space-y-3">
+            <span class="inline-block px-3 py-1 rounded-full bg-white/20 text-white text-[11px] font-bold uppercase tracking-wider">For Sellers</span>
+            <h3 class="text-2xl sm:text-3xl font-extrabold text-white leading-tight">Got something to sell?</h3>
+            <p class="text-sm text-orange-100">List any product with your own photo in under 60 seconds. Zero listing fee!</p>
+          </div>
+          <div class="relative z-10 pt-5">
+            <a href="sell.html" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-slate-950 text-white text-sm font-bold hover:bg-white hover:text-slate-950 transition shadow-lg">
+              Open Seller Studio <span class="promo-arrow"></span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Full Marketplace Catalog -->
+    <section id="catalog" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-16 scroll-mt-24">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+        <div>
+          <p class="text-xs font-bold uppercase tracking-widest text-orange-600 mb-1">Full Marketplace</p>
+          <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-950">Explore All Products</h2>
+        </div>
+        <div class="flex items-center gap-2.5 flex-wrap">
+          <span id="od-results-count" class="text-xs font-semibold text-slate-500 mr-1">0 products</span>
+          <select id="od-sort" class="h-10 px-3.5 rounded-full border border-slate-200 bg-white text-sm font-semibold text-slate-800 outline-none focus:border-orange-500 cursor-pointer">
+            <option value="featured">Sort: Featured</option>
+            <option value="price-asc">Price: Low to High</option>
+            <option value="price-desc">Price: High to Low</option>
+            <option value="rating">Highest Rated</option>
+            <option value="sold">Best Selling</option>
+            <option value="newest">Newest First</option>
+          </select>
+          <div class="inline-flex rounded-full border border-slate-200 bg-white p-1">
+            <button id="view-grid-btn" class="w-8 h-8 rounded-full flex items-center justify-center bg-slate-900 text-white transition" title="Grid View"></button>
+            <button id="view-list-btn" class="w-8 h-8 rounded-full flex items-center justify-center text-slate-500 hover:text-slate-900 transition" title="List View"></button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Category Chips Row -->
+      <div id="od-cat-chips" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-3 mb-4">
+        <!-- Populated by JS -->
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 items-start">
+        <!-- Sidebar Filters -->
+        <aside class="lg:col-span-3 space-y-5">
+          <div class="bg-white rounded-2xl border border-slate-200/80 p-5 space-y-6 lg:sticky lg:top-24 shadow-sm">
+            <div class="flex items-center justify-between">
+              <h3 class="text-sm font-extrabold text-slate-950 uppercase tracking-wider">Filters</h3>
+              <button id="od-reset-filters" class="text-xs font-bold text-orange-600 hover:underline">Reset All</button>
+            </div>
+
+            <!-- Active Search Indicator -->
+            <div id="od-active-search-pill" class="hidden flex items-center justify-between px-3 py-2 rounded-xl bg-orange-50 border border-orange-200 text-xs">
+              <span class="font-semibold text-orange-900 truncate">Query: <strong id="od-active-search-text"></strong></span>
+              <button onclick="clearActiveSearch()" class="text-orange-700 hover:text-red-600 font-bold ml-2 shrink-0">✕</button>
+            </div>
+
+            <!-- Price Range -->
+            <div class="space-y-3">
+              <div class="flex items-center justify-between">
+                <label class="text-xs font-bold text-slate-700">Max Price</label>
+                <span id="od-price-label" class="text-xs font-extrabold text-orange-600">Rs. 550,000</span>
+              </div>
+              <input id="od-price-range" type="range" min="5000" max="550000" step="5000" value="550000" class="w-full brand-range" />
+              <div class="flex justify-between text-[11px] text-slate-400">
+                <span>Rs. 5,000</span>
+                <span>Rs. 550,000</span>
+              </div>
+            </div>
+
+            <!-- Condition -->
+            <div class="space-y-2.5 pt-2 border-t border-slate-100">
+              <div class="text-xs font-bold text-slate-700">Condition</div>
+              <div class="space-y-2 text-sm">
+                <label class="flex items-center gap-2.5 cursor-pointer text-slate-700 hover:text-slate-950">
+                  <input type="radio" name="condition" value="all" checked class="accent-orange-600 w-4 h-4" />
+                  <span>All Conditions</span>
+                </label>
+                <label class="flex items-center gap-2.5 cursor-pointer text-slate-700 hover:text-slate-950">
+                  <input type="radio" name="condition" value="Brand New" class="accent-orange-600 w-4 h-4" />
+                  <span>Brand New</span>
+                </label>
+                <label class="flex items-center gap-2.5 cursor-pointer text-slate-700 hover:text-slate-950">
+                  <input type="radio" name="condition" value="Used - Like New" class="accent-orange-600 w-4 h-4" />
+                  <span>Used - Like New</span>
+                </label>
+              </div>
+            </div>
+
+            <!-- Rating -->
+            <div class="space-y-2.5 pt-2 border-t border-slate-100">
+              <div class="text-xs font-bold text-slate-700">Minimum Rating</div>
+              <div class="flex flex-wrap gap-2">
+                <button type="button" data-rating-filter="0" class="rating-chip px-3 py-1.5 rounded-full text-xs font-bold border border-slate-900 bg-slate-900 text-white">Any</button>
+                <button type="button" data-rating-filter="4" class="rating-chip px-3 py-1.5 rounded-full text-xs font-bold border border-slate-200 text-slate-700 hover:border-slate-400">4.0★+</button>
+                <button type="button" data-rating-filter="4.5" class="rating-chip px-3 py-1.5 rounded-full text-xs font-bold border border-slate-200 text-slate-700 hover:border-slate-400">4.5★+</button>
+                <button type="button" data-rating-filter="4.8" class="rating-chip px-3 py-1.5 rounded-full text-xs font-bold border border-slate-200 text-slate-700 hover:border-slate-400">4.8★+</button>
+              </div>
+            </div>
+
+            <!-- Mini Seller Promo -->
+            <div class="rounded-2xl bg-slate-50 border border-slate-200/70 p-4 space-y-2">
+              <div class="text-xs font-extrabold text-slate-950">Want to sell here?</div>
+              <p class="text-xs text-slate-500 leading-relaxed">Post phones, clothing, handmade goods or gadgets — they go live immediately!</p>
+              <a href="sell.html" class="inline-flex items-center gap-1 text-xs font-bold text-orange-600 hover:underline pt-1">Start Selling Free →</a>
+            </div>
+          </div>
+        </aside>
+
+        <!-- Product Grid -->
+        <div class="lg:col-span-9">
+          <div id="od-products-grid" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-5">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Customer Reviews Section -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-20">
+      <div class="text-center max-w-2xl mx-auto mb-10">
+        <p class="text-xs font-bold uppercase tracking-widest text-teal-700 mb-1.5">Trusted Across Sri Lanka</p>
+        <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-950">What buyers &amp; sellers say</h2>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <div class="bg-white rounded-3xl border border-slate-200/80 p-6 shadow-sm space-y-4">
+          <div class="flex items-center gap-1 text-amber-400" data-static-stars></div>
+          <p class="text-sm text-slate-600 leading-relaxed">"Ordered the AirMax headphones on Monday evening with Cash on Delivery and got them at my Maharagama office Tuesday afternoon. Super genuine packaging!"</p>
+          <div class="flex items-center gap-3 pt-1">
+            <div class="w-10 h-10 rounded-full bg-orange-100 text-orange-700 font-extrabold text-sm flex items-center justify-center">KP</div>
+            <div>
+              <div class="text-sm font-bold text-slate-950">Kasun Perera</div>
+              <div class="text-xs text-slate-500">Verified Buyer · Colombo</div>
+            </div>
+          </div>
+        </div>
+        <div class="bg-white rounded-3xl border border-slate-200/80 p-6 shadow-sm space-y-4">
+          <div class="flex items-center gap-1 text-amber-400" data-static-stars></div>
+          <p class="text-sm text-slate-600 leading-relaxed">"Uploaded my handmade leather bags using the Seller Studio in 2 minutes and customers from Kandy and Galle started ordering right away. Best local UI ever!"</p>
+          <div class="flex items-center gap-3 pt-1">
+            <div class="w-10 h-10 rounded-full bg-teal-100 text-teal-700 font-extrabold text-sm flex items-center justify-center">NP</div>
+            <div>
+              <div class="text-sm font-bold text-slate-950">Nimasha Jayasinghe</div>
+              <div class="text-xs text-slate-500">Verified Seller · Kandy</div>
+            </div>
+          </div>
+        </div>
+        <div class="bg-white rounded-3xl border border-slate-200/80 p-6 shadow-sm space-y-4">
+          <div class="flex items-center gap-1 text-amber-400" data-static-stars></div>
+          <p class="text-sm text-slate-600 leading-relaxed">"From cricket bats to skincare and desk lamps — OnaDeyak.lk literally has everything in one super clean store. Promo code ONADEYAK10 worked smoothly too!"</p>
+          <div class="flex items-center gap-3 pt-1">
+            <div class="w-10 h-10 rounded-full bg-indigo-100 text-indigo-700 font-extrabold text-sm flex items-center justify-center">DF</div>
+            <div>
+              <div class="text-sm font-bold text-slate-950">Dilshan Fernando</div>
+              <div class="text-xs text-slate-500">Verified Buyer · Galle</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Quick View / Product Detail Modal -->
+  <div id="od-quickview-modal" class="modal-overlay fixed inset-0 z-[55] bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5 overflow-y-auto" role="dialog" aria-modal="true">
+    <div class="modal-card w-full max-w-4xl bg-white rounded-3xl shadow-2xl overflow-hidden my-auto max-h-[92vh] flex flex-col">
+      <div id="od-quickview-content" class="overflow-y-auto"></div>
+    </div>
+  </div>
+
+  <!-- Dynamic Footer -->
+  <div id="od-footer"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

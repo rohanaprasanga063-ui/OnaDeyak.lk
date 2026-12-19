@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Orders &amp; Tracking | OnaDeyak.lk</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <div id="od-header"></div>
+
+  <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+      <div>
+        <p class="text-xs font-bold uppercase tracking-widest text-orange-600 mb-1">Order Center</p>
+        <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight text-slate-950">My Orders &amp; Tracking</h1>
+      </div>
+      <a href="index.html#catalog" class="h-10 px-5 rounded-full bg-slate-900 hover:bg-orange-600 text-white text-xs font-bold inline-flex items-center gap-2 transition self-start sm:self-auto">
+        Continue Shopping
+      </a>
+    </div>
+
+    <div id="orders-container" class="space-y-5"></div>
+  </main>
+
+  <div id="od-footer"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/store.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const { renderHeader, renderFooter, getOrders, formatLKR, escapeHTML, icon, addToCart, openCart, toast } = window.OnaDeyak;
+      renderHeader('orders');
+      renderFooter();
+
+      const host = document.getElementById('orders-container');
+      const orders = getOrders();
+
+      if (orders.length === 0) {
+        host.innerHTML = `
+          <div class="bg-white rounded-3xl border border-slate-200/80 p-14 text-center space-y-4 shadow-sm">
+            <div class="w-16 h-16 mx-auto rounded-2xl bg-slate-100 text-slate-400 flex items-center justify-center">${icon('package', 'w-8 h-8')}</div>
+            <div>
+              <h2 class="text-lg font-extrabold text-slate-950">No orders yet</h2>
+              <p class="text-sm text-slate-500 mt-1 max-w-sm mx-auto">Once you place an order through checkout, you can track its islandwide delivery status right here.</p>
+            </div>
+            <div class="flex flex-wrap gap-3 justify-center pt-1">
+              <a href="index.html#catalog" class="px-6 py-2.5 rounded-full bg-orange-600 hover:bg-orange-500 text-white text-sm font-bold transition shadow-lg shadow-orange-600/20">Browse Products</a>
+              <a href="sell.html" class="px-6 py-2.5 rounded-full border border-slate-200 text-slate-700 text-sm font-bold hover:bg-slate-50 transition">Sell an Item</a>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      const steps = ['Confirmed', 'Packed', 'Out for Delivery', 'Delivered'];
+      host.innerHTML = orders.map(order => {
+        const dateStr = new Date(order.createdAt).toLocaleString('en-LK', { dateStyle: 'medium', timeStyle: 'short' });
+        return `
+          <article class="bg-white rounded-3xl border border-slate-200/80 shadow-sm overflow-hidden">
+            <div class="p-5 sm:p-6 bg-slate-50/70 border-b border-slate-200/80 flex flex-wrap items-center justify-between gap-4">
+              <div class="flex flex-wrap items-center gap-x-6 gap-y-2 text-xs">
+                <div>
+                  <span class="text-slate-400 font-semibold block uppercase">Order ID</span>
+                  <span class="font-extrabold text-slate-950 text-sm">${escapeHTML(order.id)}</span>
+                </div>
+                <div>
+                  <span class="text-slate-400 font-semibold block uppercase">Placed On</span>
+                  <span class="font-bold text-slate-800">${escapeHTML(dateStr)}</span>
+                </div>
+                <div>
+                  <span class="text-slate-400 font-semibold block uppercase">Payment</span>
+                  <span class="font-bold text-slate-800">${escapeHTML(order.paymentMethod)}</span>
+                </div>
+                <div>
+                  <span class="text-slate-400 font-semibold block uppercase">Destination</span>
+                  <span class="font-bold text-slate-800">${escapeHTML(order.district)}</span>
+                </div>
+              </div>
+              <span class="px-3.5 py-1.5 rounded-full bg-emerald-100 text-emerald-800 text-xs font-extrabold inline-flex items-center gap-1.5">
+                ${icon('checkCircle', 'w-3.5 h-3.5')} ${escapeHTML(order.status || 'Confirmed')}
+              </span>
+            </div>
+
+            <!-- Progress Stepper -->
+            <div class="px-5 sm:px-6 pt-5 pb-2">
+              <div class="grid grid-cols-4 gap-2">
+                ${steps.map((st, idx) => `
+                  <div class="text-center">
+                    <div class="h-1.5 rounded-full ${idx <= 1 ? 'bg-orange-500' : 'bg-slate-200'}"></div>
+                    <div class="text-[10px] sm:text-xs font-bold mt-1.5 ${idx <= 1 ? 'text-slate-900' : 'text-slate-400'}">${st}</div>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+
+            <!-- Items -->
+            <div class="p-5 sm:p-6 divide-y divide-slate-100">
+              ${(order.items || []).map(i => `
+                <div class="py-3 flex items-center gap-3.5">
+                  <img src="${escapeHTML(i.image)}" alt="${escapeHTML(i.title)}" class="w-14 h-14 rounded-xl img-surface object-contain shrink-0 ${i.image.endsWith('.webp') ? 'mix-blend-multiply p-1' : 'object-cover'}" />
+                  <div class="flex-1 min-w-0">
+                    <div class="text-sm font-bold text-slate-900 truncate">${escapeHTML(i.title)}</div>
+                    <div class="text-xs text-slate-500">${escapeHTML(i.variant || 'Standard')} · Qty ${i.qty}</div>
+                  </div>
+                  <div class="text-sm font-extrabold text-slate-950 shrink-0">${formatLKR(i.price * i.qty)}</div>
+                </div>
+              `).join('')}
+            </div>
+
+            <div class="px-5 sm:px-6 py-4 bg-slate-50/70 border-t border-slate-200/80 flex flex-wrap items-center justify-between gap-4">
+              <div class="text-xs text-slate-500">
+                Deliver to <strong class="text-slate-800">${escapeHTML(order.customerName)}</strong> — ${escapeHTML(order.address)}, ${escapeHTML(order.district)} (${escapeHTML(order.phone)})
+              </div>
+              <div class="flex items-center gap-4">
+                <div class="text-right">
+                  <span class="text-[10px] font-bold uppercase text-slate-400 block">Total</span>
+                  <span class="text-lg font-extrabold text-slate-950">${formatLKR(order.total)}</span>
+                </div>
+                <button data-reorder="${escapeHTML(order.id)}" class="h-10 px-4 rounded-full bg-slate-900 hover:bg-orange-600 text-white text-xs font-bold transition">Reorder</button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      host.querySelectorAll('[data-reorder]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const order = orders.find(o => o.id === btn.getAttribute('data-reorder'));
+          if (!order) return;
+          (order.items || []).forEach(i => addToCart(i.id, i.qty, i.variant));
+          toast('Items added back to cart!', 'success');
+          openCart();
+        });
+      });
+    });
+  </script>
+</body>
+</html>
